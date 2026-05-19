@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="We value your feedback! Share your dining experience at Savory Bites Restaurant.">
+    <meta name="keywords" content="feedback, review, restaurant feedback, customer satisfaction">
+    <meta name="author" content="Savory Bites">
+    <title>Feedback | Savory Bites Restaurant</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+     <!--Favicon-->
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- INTERNAL CSS -->
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #8B4513;
+            --primary-dark: #5C2E0C;
+            --secondary-color: #FF6B35;
+            --secondary-dark: #E55A2B;
+            --accent-color: #2E8B57;
+            --bg-warm: #FFF8F0;
+            --bg-light: #FFFFFF;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --border-color: #E8E0D5;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-warm);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--bg-light);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: 4px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--secondary-color);
+        }
+        
+        .book-btn {
+            background-color: var(--secondary-color);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+        
+        .book-btn::after {
+            display: none;
+        }
+        
+        .book-btn:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .page-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+        }
+        
+        /* Feedback Section */
+        .feedback-section {
+            padding: 80px 0;
+        }
+        
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        /* Feedback Info Card */
+        .feedback-info {
+            background: var(--bg-light);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .feedback-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .feedback-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .info-item:hover {
+            background: var(--bg-warm);
+            transform: translateX(5px);
+        }
+        
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            width: 45px;
+            text-align: center;
+        }
+        
+        .info-item h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .info-item p {
+            color: var(--text-gray);
+            margin: 0;
+        }
+        
+        .rating-stats {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .rating-stats h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .stat-label {
+            width: 80px;
+            font-weight: 500;
+        }
+        
+        .stat-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 10px;
+        }
+        
+        .stat-percent {
+            width: 45px;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+        
+        /* Feedback Form */
+        .feedback-form-container {
+            background: var(--bg-light);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .feedback-form-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-subtitle {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group label .required {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-light);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        
+        .form-group input:invalid:not(:placeholder-shown),
+        .form-group select:invalid:not(:placeholder-shown),
+        .form-group textarea:invalid:not(:placeholder-shown) {
+            border-color: #dc3545;
+        }
+        
+        .form-group input:valid:not(:placeholder-shown),
+        .form-group select:valid:not(:placeholder-shown),
+        .form-group textarea:valid:not(:placeholder-shown) {
+            border-color: var(--accent-color);
+        }
+        
+        /* Rating Stars */
+        .rating-group {
+            margin-bottom: 20px;
+        }
+        
+        .rating-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .star-rating input {
+            display: none;
+        }
+        
+        .star-rating label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0;
+        }
+        
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #FFD700;
+        }
+        
+        .rating-text {
+            margin-left: 15px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin: 0;
+        }
+        
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3,
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-col p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-col i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideInRight 0.3s ease;
+        }
+        
+        .notification-toast.success {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .notification-toast.error {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+        
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .feedback-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg-light);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-md);
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .feedback-info,
+            .feedback-form-container {
+                padding: 25px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .info-item {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .star-rating label {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="img/Savory Bites logo.png" alt="Savory Bites Logo" onerror="this.style.display='none'">
+                Savory <span>Bites</span>
+            </a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="feedback.html" class="active">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reservations.html" class="book-btn">Book a Table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>We Value Your Feedback</h1>
+            <p>Your opinion helps us serve you better</p>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-grid">
+                
+                <!-- Left Column - Information -->
+                <div class="feedback-info">
+                    <h2>Share Your Experience</h2>
+                    <p style="margin-bottom: 25px;">Your feedback is important to us. Let us know how we did and help us improve our service.</p>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-smile-wink"></i>
+                        <div>
+                            <h4>Happy Customers</h4>
+                            <p>Over 5,000+ satisfied diners</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>We respond to all feedback within 24 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <h4>Feedback Reward</h4>
+                            <p>Get 10% off your next visit when you leave feedback</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-stats">
+                        <h3>Customer Satisfaction</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Food Quality</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 94%"></div></div>
+                            <span class="stat-percent">94%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Service</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 91%"></div></div>
+                            <span class="stat-percent">91%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Ambiance</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 96%"></div></div>
+                            <span class="stat-percent">96%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Value for Money</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width: 88%"></div></div>
+                            <span class="stat-percent">88%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Feedback Form -->
+                <div class="feedback-form-container">
+                    <h2>Tell Us About Your Visit</h2>
+                    <p class="form-subtitle">We'd love to hear your thoughts</p>
+                    
+                    <form id="feedbackForm" novalidate>
+                        <!-- Personal Information -->
+                        <div class="form-group">
+                            <label for="fullname">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullname" name="fullname" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <!-- Visit Information -->
+                        <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="visit-date">Date of Visit <span class="required">*</span></label>
+                                <input type="date" id="visit-date" name="visit-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="visit-time">Time of Visit</label>
+                                <select id="visit-time" name="visit-time">
+                                    <option value="">Select time</option>
+                                    <option value="lunch">Lunch (11AM - 3PM)</option>
+                                    <option value="dinner">Dinner (5PM - 10PM)</option>
+                                    <option value="brunch">Brunch (Weekends)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating Section -->
+                        <div class="rating-group">
+                            <label>Overall Rating <span class="required">*</span></label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="rating" value="5" required>
+                                <label for="star5" title="Excellent"><i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4" title="Very Good"><i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3" title="Good"><i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2" title="Fair"><i class="fas fa-star"></i></label>
+                                
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1" title="Poor"><i class="fas fa-star"></i></label>
+                            </div>
+                        </div>
+                        
+                        <!-- Food Rating -->
+                        <div class="form-group">
+                            <label>Rate the Food <span class="required">*</span></label>
+                            <select id="food-rating" name="food-rating" required>
+                                <option value="">Select rating</option>
+                                <option value="excellent">Excellent - Exceeded expectations</option>
+                                <option value="good">Good - Met expectations</option>
+                                <option value="average">Average - Nothing special</option>
+                                <option value="poor">Poor - Needs improvement</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Service Rating -->
+                        <div class="form-group">
+                            <label>Rate the Service <span class="required">*</span></label>
+                            <select id="service-rating" name="service-rating" required>
+                                <option value="">Select rating</option>
+                                <option value="excellent">Excellent - Very attentive</option>
+                                <option value="good">Good - Friendly and helpful</option>
+                                <option value="average">Average - Could be better</option>
+                                <option value="poor">Poor - Unfriendly or slow</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Favorite Dish -->
+                        <div class="form-group">
+                            <label>Favorite Dish</label>
+                            <select id="favorite-dish" name="favorite-dish">
+                                <option value="">Select your favorite</option>
+                                <option value="salmon">Grilled Salmon</option>
+                                <option value="burger">Signature Burger</option>
+                                <option value="pasta">Truffle Pasta</option>
+                                <option value="steak">Ribeye Steak</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Feedback Message -->
+                        <div class="form-group">
+                            <label for="message">Your Feedback <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Please share your experience, suggestions, or concerns..."></textarea>
+                        </div>
+                        
+                        <!-- Would You Recommend? -->
+                        <div class="form-group">
+                            <label>Would you recommend us to friends? <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="radio" name="recommend" value="yes" required> Yes, definitely
+                                </label>
+                                <label>
+                                    <input type="radio" name="recommend" value="maybe"> Maybe
+                                </label>
+                                <label>
+                                    <input type="radio" name="recommend" value="no"> No
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Newsletter Signup -->
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="newsletter" value="yes" style="width: auto; margin-right: 8px;">
+                                Subscribe to our newsletter for exclusive offers and updates
+                            </label>
+                        </div>
+                        
+                        <!-- Consent -->
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="consent" required style="width: auto; margin-right: 8px;">
+                                I consent to Savory Bites storing my information to respond to my feedback <span class="required">*</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Submit Feedback
+                        </button>
+                        
+                        <p style="font-size: 0.8rem; color: var(--text-gray); text-align: center; margin-top: 15px;">
+                            <i class="fas fa-lock"></i> Your information is safe with us. We never share your data.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Savory <span style="color: #FF6B35;">Bites</span></h3>
+                    <p>Experience culinary excellence in every bite. Modern cuisine crafted with passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Monday - Friday: 11 AM - 10 PM</p>
+                    <p>Saturday: 10 AM - 11 PM</p>
+                    <p>Sunday: 10 AM - 9 PM</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Culinary Street, Foodville</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@savorybites.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Savory Bites Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Mobile Menu Toggle
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    const icon = menuToggle.querySelector('i');
+                    if (icon.classList.contains('fa-bars')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const icon = menuToggle.querySelector('i');
+                        if (icon) {
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            });
+            
+            // Set max date for visit date (today)
+            const dateInput = document.getElementById('visit-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('max', today);
+            }
+            
+            // Feedback Form Validation and Submission
+            const feedbackForm = document.getElementById('feedbackForm');
+            
+            if (feedbackForm) {
+                feedbackForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const fullname = document.getElementById('fullname').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const visitDate = document.getElementById('visit-date').value;
+                    const rating = document.querySelector('input[name="rating"]:checked');
+                    const foodRating = document.getElementById('food-rating').value;
+                    const serviceRating = document.getElementById('service-rating').value;
+                    const message = document.getElementById('message').value.trim();
+                    const recommend = document.querySelector('input[name="recommend"]:checked');
+                    const consent = document.querySelector('input[name="consent"]').checked;
+                    
+                    let isValid = true;
+                    let errorMessage = '';
+                    
+                    // Validate Full Name
+                    if (!fullname) {
+                        isValid = false;
+                        errorMessage += '• Please enter your full name\n';
+                    } else if (fullname.length < 3) {
+                        isValid = false;
+                        errorMessage += '• Name must be at least 3 characters\n';
+                    }
+                    
+                    // Validate Email
+                    if (!email) {
+                        isValid = false;
+                        errorMessage += '• Please enter your email address\n';
+                    } else if (!isValidEmail(email)) {
+                        isValid = false;
+                        errorMessage += '• Please enter a valid email address\n';
+                    }
+                    
+                    // Validate Visit Date
+                    if (!visitDate) {
+                        isValid = false;
+                        errorMessage += '• Please select your date of visit\n';
+                    }
+                    
+                    // Validate Rating
+                    if (!rating) {
+                        isValid = false;
+                        errorMessage += '• Please select an overall rating\n';
+                    }
+                    
+                    // Validate Food Rating
+                    if (!foodRating) {
+                        isValid = false;
+                        errorMessage += '• Please rate the food quality\n';
+                    }
+                    
+                    // Validate Service Rating
+                    if (!serviceRating) {
+                        isValid = false;
+                        errorMessage += '• Please rate the service quality\n';
+                    }
+                    
+                    // Validate Message
+                    if (!message) {
+                        isValid = false;
+                        errorMessage += '• Please enter your feedback message\n';
+                    } else if (message.length < 10) {
+                        isValid = false;
+                        errorMessage += '• Message must be at least 10 characters\n';
+                    }
+                    
+                    // Validate Recommendation
+                    if (!recommend) {
+                        isValid = false;
+                        errorMessage += '• Please indicate if you would recommend us\n';
+                    }
+                    
+                    // Validate Consent
+                    if (!consent) {
+                        isValid = false;
+                        errorMessage += '• Please consent to our data storage policy\n';
+                    }
+                    
+                    if (isValid) {
+                        // Show success message
+                        showNotification('Thank you for your valuable feedback! Your 10% discount code has been sent to your email.', 'success');
+                        feedbackForm.reset();
+                        // Clear star rating visual
+                        document.querySelectorAll('.star-rating input').forEach(input => input.checked = false);
+                    } else {
+                        showNotification('Please fix the following errors:\n' + errorMessage, 'error');
+                    }
+                });
+            }
+            
+            // Email validation function
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            // Notification function
+            function showNotification(message, type) {
+                // Remove existing notification
+                const existingNotification = document.querySelector('.notification-toast');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+                
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification-toast ${type}`;
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                        <div class="notification-message">${message.replace(/\n/g, '<br>')}</div>
+                    </div>
+                    <button class="notification-close">&times;</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (notification) {
+                        notification.style.animation = 'slideOutRight 0.3s ease';
+                        setTimeout(() => notification.remove(), 300);
+                    }
+                }, 5000);
+                
+                // Close button functionality
+                const closeBtn = notification.querySelector('.notification-close');
+                closeBtn.addEventListener('click', () => {
+                    notification.style.animation = 'slideOutRight 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                });
+            }
+            
+            // Real-time validation for email
+            const emailField = document.getElementById('email');
+            if (emailField) {
+                emailField.addEventListener('blur', function() {
+                    if (this.value && !isValidEmail(this.value)) {
+                        this.style.borderColor = '#dc3545';
+                    } else {
+                        this.style.borderColor = '#E8E0D5';
+                    }
+                });
+                
+                emailField.addEventListener('input', function() {
+                    this.style.borderColor = '#E8E0D5';
+                });
+            }
+            
+            // Add active class to current navigation
+            const currentPage = window.location.pathname.split('/').pop() || 'feedback.html';
+            const navLink = document.querySelector(`.nav-links a[href="${currentPage}"]`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
